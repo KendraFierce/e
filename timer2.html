@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Focus Timer</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('https://storage.googleapis.com/glide-prod.appspot.com/uploads-v2/n9Cajf1I8WqZMCAGFAN3/pub/d0PZFYM7tMSEPzwWCK63.png') no-repeat center center;
+    background-size: cover;
+    font-family: 'Arial', sans-serif;
+  }
+
+  #timerWrapper {
+    background: linear-gradient(145deg, #f0c27b, #4b1248);
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 15px 15px 30px rgba(0,0,0,0.3), -15px -15px 30px rgba(255,255,255,0.3);
+    text-align: center;
+    color: #fff;
+    width: 300px;
+    transform-style: preserve-3d;
+  }
+
+  #timeDisplay {
+    font-size: 3em;
+    margin: 20px 0;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+  }
+
+  input[type="number"] {
+    width: 60px;
+    padding: 10px;
+    font-size: 1em;
+    border-radius: 10px;
+    border: none;
+    margin-right: 5px;
+  }
+
+  button {
+    padding: 10px 20px;
+    font-size: 1em;
+    border: none;
+    border-radius: 15px;
+    background: #ff9a9e;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.1s;
+  }
+
+  button:active {
+    transform: scale(0.95);
+  }
+</style>
+</head>
+<body>
+
+<div id="timerWrapper">
+  <h2>Set Your Timer</h2>
+  <div>
+    <input type="number" id="minutes" placeholder="Min" min="0"> :
+    <input type="number" id="seconds" placeholder="Sec" min="0" max="59">
+  </div>
+  <button id="startBtn">Start</button>
+  <div id="timeDisplay">00:00</div>
+</div>
+
+<script>
+  let timerInterval;
+  const startBtn = document.getElementById('startBtn');
+  const timeDisplay = document.getElementById('timeDisplay');
+
+  function updateDisplay(min, sec) {
+    timeDisplay.textContent = 
+      `${min.toString().padStart(2,'0')}:${sec.toString().padStart(2,'0')}`;
+  }
+
+  function startTimer() {
+    clearInterval(timerInterval);
+
+    let minutes = parseInt(document.getElementById('minutes').value) || 0;
+    let seconds = parseInt(document.getElementById('seconds').value) || 0;
+    let totalSeconds = minutes * 60 + seconds;
+
+    if (totalSeconds <= 0) return;
+
+    updateDisplay(minutes, seconds);
+
+    timerInterval = setInterval(() => {
+      totalSeconds--;
+      const displayMin = Math.floor(totalSeconds / 60);
+      const displaySec = totalSeconds % 60;
+      updateDisplay(displayMin, displaySec);
+
+      if (totalSeconds <= 0) {
+        clearInterval(timerInterval);
+        alert('⏰ Time is up!');
+      }
+    }, 1000);
+  }
+
+  startBtn.addEventListener('click', startTimer);
+</script>
+
+</body>
+</html>
